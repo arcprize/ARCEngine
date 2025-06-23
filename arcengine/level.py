@@ -5,8 +5,8 @@ Module for level-related functionality in the ARCEngine.
 import copy
 from typing import Any, List, Optional, Tuple
 
-from .sprites import Sprite
 from .enums import BlockingMode
+from .sprites import Sprite
 
 
 class Level:
