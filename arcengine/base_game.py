@@ -481,7 +481,6 @@ class ARCBaseGame(ABC):
         valid_actions: list[ActionInput] = []
 
         for area in self.current_level.placeable_areas:
-            print(f"**** AREA: {area}")
             for y in range(area.y, area.y + area.height, area.y_scale):
                 for x in range(area.x, area.x + area.width, area.x_scale):
                     action_input = ActionInput(id=GameAction.ACTION6.value, data={"x": x * scale + x_offset, "y": y * scale + y_offset})
