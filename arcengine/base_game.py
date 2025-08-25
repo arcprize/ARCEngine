@@ -506,6 +506,9 @@ class ARCBaseGame(ABC):
         scale, x_offset, y_offset = self.camera._calculate_scale_and_offset()
 
         for sprite in clickable_sprites:
+            if not self._is_sprite_clickable_now(sprite):
+                continue
+
             # Check if sprite has the 'sys_every_pixel' tag
             has_every_pixel = "sys_every_pixel" in sprite._tags
 
@@ -543,3 +546,17 @@ class ARCBaseGame(ABC):
                         break
 
         return valid_actions
+
+    def _is_sprite_clickable_now(self, sprite: Sprite) -> bool:
+        """
+        Check if a sprite is clickable now.  This method is designed to be overridden by games
+        that have more complex clickable logic. (e.g. not all sprites flagged with 'sys_click'
+        are clickable at all times)
+
+        Args:
+            sprite: The sprite to check
+
+        Returns:
+            bool: True if the sprite is clickable now, False otherwise
+        """
+        return True

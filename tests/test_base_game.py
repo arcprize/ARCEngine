@@ -12,6 +12,7 @@ from arcengine import (
     GameAction,
     GameState,
     Level,
+    PlaceableArea,
     Sprite,
 )
 
@@ -37,6 +38,10 @@ class TestGame(ARCBaseGame):
 
     def on_set_level(self, level: Level) -> None:
         self._level_index = self._current_level_index
+
+    def _is_sprite_clickable_now(self, sprite: Sprite) -> bool:
+        """Check if a sprite is clickable now."""
+        return sprite.name != "ignore_me"
 
 
 class TestGameWithWinScore(ARCBaseGame):
@@ -792,6 +797,9 @@ class TestARCBaseGame(unittest.TestCase):
                 Sprite([[1]], name="button1", x=5, y=5, tags=["sys_click"]),
                 # Multi-pixel sprite at (10, 10) with sys_every_pixel - should generate multiple actions
                 Sprite([[2, -1], [-1, 2]], name="button2", x=10, y=10, tags=["sys_click", "sys_every_pixel"]),
+                # This sprite should be ignored even with the "sys_click" tag
+                # This is because of the _is_sprite_clickable_now override in TestGame
+                Sprite([[1]], name="ignore_me", x=5, y=5, tags=["sys_click"]),
             ]
         )
 
@@ -873,7 +881,6 @@ class TestARCBaseGame(unittest.TestCase):
 
     def test_placeable_sprites_and_areas(self):
         """Test the placeable sprite functionality with placable areas."""
-        from arcengine import PlacableArea
 
         # Create test level with placable areas and a placeable sprite
         level = Level(
@@ -885,11 +892,11 @@ class TestARCBaseGame(unittest.TestCase):
                 # Another placeable sprite
                 Sprite([[3, 3], [3, 3]], name="placeable2", x=15, y=15, tags=["sys_place"]),
             ],
-            placable_areas=[
+            placeable_areas=[
                 # Small placable area at (20, 20) with 2x2 scale
-                PlacableArea(x=20, y=20, width=8, height=8, x_scale=2, y_scale=2),
+                PlaceableArea(x=20, y=20, width=8, height=8, x_scale=2, y_scale=2),
                 # Larger placable area at (40, 40) with 1x1 scale
-                PlacableArea(x=40, y=40, width=16, height=16, x_scale=1, y_scale=1),
+                PlaceableArea(x=40, y=40, width=16, height=16, x_scale=1, y_scale=1),
             ],
         )
 
@@ -973,9 +980,9 @@ class TestARCBaseGame(unittest.TestCase):
             [
                 Sprite([[1]], name="placeable3", x=0, y=0, tags=["sys_place"]),
             ],
-            placable_areas=[
+            placeable_areas=[
                 # Area with 3x3 scale
-                PlacableArea(x=0, y=0, width=9, height=9, x_scale=3, y_scale=3),
+                PlaceableArea(x=0, y=0, width=9, height=9, x_scale=3, y_scale=3),
             ],
         )
 
@@ -1027,20 +1034,18 @@ class TestARCBaseGame(unittest.TestCase):
 
     def test_get_valid_placeble_actions_method(self):
         """Test the _get_valid_placeble_actions method in isolation."""
-        from arcengine import PlacableArea
-
         # Create test level with placable areas
         level = Level(
             [
                 Sprite([[1]], name="dummy", x=0, y=0),  # Dummy sprite, not used for this test
             ],
-            placable_areas=[
+            placeable_areas=[
                 # Small area with 1x1 scale
-                PlacableArea(x=10, y=10, width=4, height=4, x_scale=1, y_scale=1),
+                PlaceableArea(x=10, y=10, width=4, height=4, x_scale=1, y_scale=1),
                 # Medium area with 2x1 scale
-                PlacableArea(x=20, y=20, width=6, height=3, x_scale=2, y_scale=1),
+                PlaceableArea(x=20, y=20, width=6, height=3, x_scale=2, y_scale=1),
                 # Large area with 3x2 scale
-                PlacableArea(x=30, y=30, width=9, height=8, x_scale=3, y_scale=2),
+                PlaceableArea(x=30, y=30, width=9, height=8, x_scale=3, y_scale=2),
             ],
         )
 
