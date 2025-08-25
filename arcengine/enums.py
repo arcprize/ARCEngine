@@ -158,7 +158,7 @@ class FrameDataRaw:
         return len(self.frame) == 0
 
 
-class PlacableArea:
+class PlaceableArea:
     x: int = 0
     y: int = 0
     width: int = 0

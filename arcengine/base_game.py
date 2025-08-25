@@ -470,7 +470,7 @@ class ARCBaseGame(ABC):
         return valid_actions
 
     def _get_valid_placeble_actions(self) -> list[ActionInput]:
-        """Get valid placeable actions from placable areas.
+        """Get valid placeable actions from placeable areas.
 
         Returns:
             list[ActionInput]: List of valid placeable actions with screen coordinates
@@ -480,7 +480,7 @@ class ARCBaseGame(ABC):
 
         valid_actions: list[ActionInput] = []
 
-        for area in self.current_level.placable_areas:
+        for area in self.current_level.placeable_areas:
             print(f"**** AREA: {area}")
             for y in range(area.y, area.y + area.height, area.y_scale):
                 for x in range(area.x, area.x + area.width, area.x_scale):
