@@ -800,7 +800,7 @@ to set up `ruff` inside your IDE (https://docs.astral.sh/ruff/editors/setup/).
 
 ## Contributions
 
-External contributions are not accepted at this time.
+This project does not accept external contributions.
 
 ## Citation
 
