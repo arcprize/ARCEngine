@@ -104,7 +104,7 @@ class Sprite:
         interaction: InteractionMode | None = None,
         visible: bool = True,
         collidable: bool = True,
-        tags: list[str] = [],
+        tags: list[str] | None = None,
     ):
         """Initialize a new Sprite.
 
@@ -152,7 +152,7 @@ class Sprite:
             self._interaction = _interaction_mode_from(visible, collidable)
         else:
             self._interaction = interaction
-        self._tags = tags
+        self._tags = tags if tags is not None else []
 
     def clone(self, new_name: Optional[str] = None) -> "Sprite":
         """Create an independent copy of this sprite.
