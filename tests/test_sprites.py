@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from arcengine import BlockingMode, InteractionMode, Sprite
+from arcengine import BlockingMode, InteractionMode, Level, Sprite
 
 
 class TestSprite(unittest.TestCase):
@@ -834,3 +834,34 @@ class TestSprite(unittest.TestCase):
             dtype=np.int8,
         )
         self.assertTrue(np.array_equal(rendered, expected))
+
+
+class TestSpriteDefaultTags(unittest.TestCase):
+    """Sprites created without explicit tags must not share a tags list."""
+
+    def test_default_tags_are_independent(self):
+        first = Sprite(pixels=[[1]])
+        second = Sprite(pixels=[[1]])
+        self.assertEqual(first.tags, [])
+        self.assertIsNot(first.tags, second.tags)
+
+        first.tags.append("enemy")
+        self.assertEqual(first.tags, ["enemy"])
+        self.assertEqual(second.tags, [])
+        self.assertEqual(Sprite(pixels=[[1]]).tags, [])
+
+    def test_default_tags_do_not_leak_sys_static_through_level(self):
+        # Opting a default-tagged sprite into sys_static must not affect other sprites.
+        static_a = Sprite(pixels=[[1]], name="a", x=0, layer=1)
+        static_a.tags.append("sys_static")
+        static_b = Sprite(pixels=[[2]], name="b", x=1, layer=1, tags=["sys_static"])
+        level = Level(sprites=[static_a, static_b])
+        self.assertEqual(len(level.get_sprites_by_tag("sys_static")), 1)
+
+        unrelated = Sprite(pixels=[[3]], name="unrelated")
+        self.assertNotIn("sys_static", unrelated.tags)
+
+    def test_explicit_tags_are_preserved(self):
+        sprite = Sprite(pixels=[[1]], tags=["a"])
+        self.assertEqual(sprite.tags, ["a"])
+        self.assertEqual(sprite.clone().tags, ["a"])
