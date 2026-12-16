@@ -209,8 +209,8 @@ class ARCBaseGame(ABC):
                 game_id=self._game_id,
                 frame=[],
                 state=self._state,
-                score=self._score,
-                win_score=self._win_score,
+                levels_completed=self._score,
+                win_levels=self._win_score,
                 action_input=action_input,
                 available_actions=self._available_actions,
             )
