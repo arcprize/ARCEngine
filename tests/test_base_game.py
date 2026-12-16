@@ -630,6 +630,34 @@ class TestARCBaseGame(unittest.TestCase):
         self.assertEqual(frame3.levels_completed, 0)
         self.assertEqual(game.level_index, 0)
 
+    def test_frame_data_after_win_keeps_levels_completed_and_win_levels(self):
+        """Actions sent after WIN return the final levels_completed and win_levels"""
+        game = TestGame("test_game", [Level([Sprite([[1, 1], [1, 1]], x=0, y=0)]), Level([Sprite([[1, 1], [1, 1]], x=2, y=2)])])
+        game.perform_action(ActionInput(id=GameAction.RESET))
+
+        game.perform_action(ActionInput(id=GameAction.ACTION5))
+        frame = game.perform_action(ActionInput(id=GameAction.ACTION5))
+        self.assertEqual(frame.state, GameState.WIN)
+
+        frame = game.perform_action(ActionInput(id=GameAction.ACTION1))
+        self.assertEqual(frame.state, GameState.WIN)
+        self.assertEqual(frame.levels_completed, 2)
+        self.assertEqual(frame.win_levels, 2)
+
+    def test_frame_data_after_game_over_keeps_levels_completed_and_win_levels(self):
+        """Actions sent after GAME_OVER return the current levels_completed and win_levels"""
+        game = TestGame("test_game", [Level([Sprite([[1, 1], [1, 1]], x=0, y=0)]), Level([Sprite([[1, 1], [1, 1]], x=2, y=2)])])
+        game.perform_action(ActionInput(id=GameAction.RESET))
+
+        game.perform_action(ActionInput(id=GameAction.ACTION5))
+        frame = game.perform_action(ActionInput(id=GameAction.ACTION7))
+        self.assertEqual(frame.state, GameState.GAME_OVER)
+
+        frame = game.perform_action(ActionInput(id=GameAction.ACTION1))
+        self.assertEqual(frame.state, GameState.GAME_OVER)
+        self.assertEqual(frame.levels_completed, 1)
+        self.assertEqual(frame.win_levels, 2)
+
     def test_env_flag_only_allows_level_resets(self):
         """if ONLY_RESET_LEVELS is true, then the game should only allow level resets"""
         with patch.dict(os.environ, {"ONLY_RESET_LEVELS": "true"}, clear=False):
